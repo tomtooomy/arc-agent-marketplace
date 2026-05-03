@@ -1,0 +1,71 @@
+ARC AGENT MARKETPLACE — PROGRESS TRACKER
+==========================================
+(Read this file FIRST every new Cascade session. Do not re-read every source file.)
+
+GOAL
+----
+Multi-agent marketplace on Arc Network for Xiaomi MiMo Grant submission.
+Client/Worker/Reviewer agents collaborate via LLM, settle USDC onchain.
+
+STATUS LEGEND: [x] done   [~] partial   [ ] todo
+
+CORE
+----
+[x] core/logger.py            — rich + file handler, logs/run_<ts>.log
+[x] core/llm.py               — OpenRouter chat(), token usage logged
+[x] core/chain.py: MockChain  — full in-memory ERC-8004/8183 sim + allocate_address
+[x] core/chain.py: ArcChain   — full Web3 client: signs tx per-role, register/create/assign/
+                                 submit/review, USDC approve+pay, event-mined receipts, etc.
+[x] core/abi.py               — minimal ABIs for AgentRegistry, JobEscrow, ERC20
+
+AGENTS
+------
+[x] agents/base.py            — Agent dataclass; address via chain.allocate_address(role)
+[x] agents/client_agent.py    — draft_spec, pick_best, post_and_fund
+[x] agents/worker_agent.py    — execute (plan + deliver)
+[x] agents/reviewer_agent.py  — audit (returns Review)
+
+CONTRACTS
+---------
+[x] contracts/AgentRegistry.sol  — simplified ERC-8004
+[x] contracts/JobEscrow.sol      — simplified ERC-8183
+[x] ABIs embedded in core/abi.py — no on-disk JSON artifacts needed at runtime
+
+SCRIPTS
+-------
+[x] scripts/deploy.py            — py-solc-x compile + deploy + authorizeUpdater +
+                                    write addresses back to .env
+[x] scripts/register_agents.py   — each wallet sends its own register() tx; idempotent
+
+ENTRYPOINT
+----------
+[x] main.py                   — MockChain (5 agents) AND USE_REAL_CHAIN=true (3 agents) paths
+                                 skips re-registering agents already onchain
+
+CONFIG / META
+-------------
+[x] requirements.txt          — openai, web3, eth-account, rich, python-dotenv, pydantic,
+                                 py-solc-x (optional), pytest (dev)
+[x] .env.example              — documented keys: OPENROUTER_API_KEY, LLM_MODEL,
+                                USE_REAL_CHAIN, ARC_RPC_URL, USDC_ADDRESS,
+                                AGENT_REGISTRY_ADDRESS, JOB_ESCROW_ADDRESS,
+                                CLIENT/WORKER/REVIEWER_PRIVATE_KEY
+[x] README.md                 — full quickstart incl. real-chain flow + test suite
+[x] tests/test_mockchain.py   — happy-path, rejection-path, edge cases
+[x] tests/test_agent_parsing.py — JSON extraction robustness (code fences, prose, invalid)
+[ ] .github/workflows/ci.yml  — not yet
+
+MIMO SUBMISSION CHECKLIST (manual, still user action)
+-----------------------------------------------------
+[ ] Run python main.py ~30 times → produces logs/run_*.log
+[ ] Screenshot OpenRouter billing dashboard
+[ ] Record demo.mp4 of single run
+[ ] Push repo to GitHub, paste link
+[ ] Convert ASCII arch diagram → PNG
+[ ] (Optional but strong) Deploy to Arc Testnet and capture explorer tx screenshot
+
+NEXT SUGGESTED TASK ORDER (if any remains)
+------------------------------------------
+1. Optional: add .github/workflows/ci.yml running pytest on push
+2. Optional: convert ASCII diagram to PNG (Mermaid or draw.io)
+3. Record demo, collect artifacts, submit

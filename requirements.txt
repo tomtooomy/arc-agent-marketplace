@@ -1,0 +1,13 @@
+openai>=1.40.0
+python-dotenv>=1.0.0
+web3>=6.20.0
+eth-account>=0.13.0
+rich>=13.7.0
+pydantic>=2.7.0
+# Web UI
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+# Optional: only needed to run scripts/deploy.py (Solidity compile).
+py-solc-x>=2.0.2
+# Dev / test
+pytest>=8.0.0

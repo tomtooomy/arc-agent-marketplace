@@ -1,0 +1,32 @@
+# ---- Secrets (set via `fly secrets` instead) ----
+.env
+.env.*
+!.env.example
+
+# ---- Local artifacts ----
+logs/
+*.log
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---- Git ----
+.git/
+.gitignore
+.github/
+
+# ---- Docs / dev-only ----
+progress.txt
+*.md
+!README.md

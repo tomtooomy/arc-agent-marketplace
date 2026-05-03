@@ -1,0 +1,44 @@
+# fly.toml — Arc Agent Marketplace
+# Reference: https://fly.io/docs/reference/configuration/
+
+# Change `app` to a globally unique name. `flyctl launch` will also prompt.
+app = "arc-agent-marketplace"
+primary_region = "sin"   # Singapore — closest to Indonesia. See `fly platform regions`.
+
+[build]
+  # Uses the Dockerfile in the project root.
+
+[env]
+  PORT = "8080"
+  # Public stats (/api/stats, /agents, /jobs) still read LIVE from Arc Testnet
+  # via the contract addresses below — independent of USE_REAL_CHAIN.
+  # Demo runner, however, is pinned to MockChain so random visitors cannot
+  # burn the deployer's testnet USDC. Flip locally if needed.
+  USE_REAL_CHAIN = "false"
+  LLM_MOCK = "false"
+  LLM_BASE_URL = "https://api.b.ai/v1"
+  LLM_MODEL = "gpt-5.4-mini"
+  ARC_RPC_URL = "https://rpc.testnet.arc.network"
+  USDC_ADDRESS = "0x3600000000000000000000000000000000000000"
+  # Deployed contracts — these are public info, safe to bake in.
+  AGENT_REGISTRY_ADDRESS = "0x31668DA9F2F1d8E086E3A9272bD3Dd491Af9512C"
+  JOB_ESCROW_ADDRESS     = "0xAe5e27013659a0Fe925E54318467C49B0Aa343DD"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines  = "stop"   # sleeps when idle — free-tier friendly
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout  = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/config"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
